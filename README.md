@@ -27,7 +27,6 @@ KryptX Browser is a private Android browser from the same studio. It is built to
 ## The live studio
 
 <img src="images/jed43-studio.jpg" alt="The live studio's 3D room, with an avatar walking the stage" width="320">
-<img src="images/jed43-studio-instruments.jpg" alt="The studio with its instrument wall and keys panel" width="320">
 
 The live studio is its own project. It lives inside jed43.com, but it is a separate product: a full music studio in the browser, with instruments, tracks, a drum kit, a mixer, recording, and AI help. You can also walk a 3D room with an avatar. The studio is password-gated. Friends can jam together and save their work. Coming soon: virtual reality and augmented reality support.
 
