@@ -10,7 +10,7 @@ Each website, and the studio, also has its own app.
 
 <img src="images/kryptx.jpg" alt="KryptX malware scanner" width="320">
 
-KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app, with a phone-hardening audit that scores the device from 0 to 100. It is post-quantum ready. Data at rest is encrypted with a multi-cipher cascade that includes AES-256-GCM and XChaCha20-Poly1305. Network traffic uses TLS 1.3 with SPKI certificate pinning on the app's own HTTPS calls, and a WireGuard tunnel when the VPN is on. Keys live in the Android Keystore (StrongBox or TEE). Release builds are minified and obfuscated with R8, Android backup is disabled, and cleartext HTTP is off. The app runs in Android's application sandbox.
+KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app, with a phone-hardening audit that scores the device from 0 to 100. It is post-quantum ready. Data at rest is encrypted with multiple layers of strong encryption. Network traffic uses TLS 1.3 with SPKI certificate pinning on the app's own HTTPS calls, and a WireGuard tunnel when the VPN is on. Keys live in the Android Keystore (StrongBox or TEE). Release builds are minified and obfuscated with R8, Android backup is disabled, and cleartext HTTP is off. The app runs in Android's application sandbox.
 
 ### The suite
 
@@ -18,14 +18,14 @@ The first thing you see is a **phone security score from 0 to 100**, drawn from 
 
 | Layer | What KryptX applies | Why it matters |
 | --- | --- | --- |
-| At rest | Multi-cipher cascade (AES-256-GCM, XChaCha20-Poly1305, and a third independent cipher-MAC stage) over vault, wallet, settings and related stores | A copied file is still ciphertext |
+| At rest | Layered encryption over vault, wallet, settings and related stores | A copied file is still ciphertext |
 | In transit | TLS 1.3, SPKI pinning, WireGuard when the VPN is up, DNS-over-HTTPS | Stops quiet downgrades, impersonated hosts, and cleartext lookups |
 | Keys | Android Keystore, hardware-backed (StrongBox when present, otherwise TEE), biometric or device PIN | Secrets are not sitting in a plain file |
 | Runtime | Android app sandbox, `allowBackup` off, cleartext off, tight exported-component surface | Limits what other apps and backups can reach |
 | Release | R8 minify + shrink + obfuscation, tamper check on the signed APK | The shipped binary resists casual reverse engineering |
 
 - **Phone security score (0–100).** This is the guided path to a fully secured phone. It rates the lockdown audit as a single number you can watch rise, so you always know where you stand and what to do next.
-- **Encryption at rest and in transit.** Stores on the phone — including the vault and wallet — are encrypted in a cascade of modern ciphers, starting with AES-256-GCM and XChaCha20-Poly1305. When the VPN is on, traffic moves through a WireGuard tunnel. The app's own HTTPS calls use TLS 1.3 and certificate pinning. If someone copies the files off the phone, or watches the network, they should meet a locked door.
+- **Encryption at rest and in transit.** Stores on the phone — including the vault and wallet — are protected by multiple layers of strong encryption. When the VPN is on, traffic moves through a WireGuard tunnel. The app's own HTTPS calls use TLS 1.3 and certificate pinning. If someone copies the files off the phone, or watches the network, they should meet a locked door.
 - **Keys stay on the phone, in hardware.** Sensitive keys are generated and kept in the Android Keystore, hardware-backed on StrongBox or the TEE, and unlocked with fingerprint, face, or device PIN, including a CryptoObject-bound biometric prompt so the key only works after a real unlock.
 - **App lock.** A secure lock screen over KryptX itself, with a PIN or biometrics, that guards everything inside the app — the wallet, the vault, the logs, all of it — if someone picks up the phone.
 - **VPN.** A full-tunnel WireGuard VPN: while it is connected, you can send all traffic through the tunnel so nothing quietly splits off and leaks. KryptX does not cut off the whole internet on its own when the tunnel is down; it uses Android's Always-on VPN and "Block connections without VPN" when you want the system to keep protection up. The firewall, DNS-over-HTTPS filtering, and intrusion alerts can still run with the VPN off. Post-quantum protection is built into the suite's tunnel path where it is enabled.
