@@ -2,7 +2,7 @@
 
 Forge 937 is a design and development studio. It creates logos, profile pictures, and custom websites, and builds its own apps and sites.
 
-This is a public showcase of that work. The products here are not for sale yet.
+This is a public showcase of that work. The products here are not for sale yet. If you would like to test any of them, please email forge937@tutamail.com.
 
 Each website, and the studio, also has its own app.
 
