@@ -1,6 +1,6 @@
 # Forge 937
 
-Forge 937 is a design and development studio. It creates logos, profile pictures, and custom websites, and builds its own apps and sites.
+Forge 937 is John Deboard's studio in Dayton, Ohio. He designs logos, profile pictures, and custom websites, and he builds his own apps and sites.
 
 This is a public showcase of that work. The products here are not for sale yet.
 
@@ -10,39 +10,46 @@ Each website, and the studio, also has its own app.
 
 <img src="images/kryptx.jpg" alt="KryptX malware scanner" width="320">
 
-KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. It is post-quantum ready. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app, and KryptX encrypts your files and data across the suite. Every release is hardened, obfuscated, and minified, so even the APK itself resists reverse engineering.
+KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app. It is post-quantum ready, it encrypts your files and data across the suite, and every release is hardened, obfuscated, and minified so even the APK itself resists reverse engineering.
 
-- **VPN.** Turn it on and your traffic is protected. If the tunnel drops, a kill switch holds the line so nothing leaks while it reconnects.
-- **Wallet.** A crypto wallet in the same app, post-quantum ready, unlocked with your fingerprint, face, or device PIN. It has been tested on every network it supports, including mesh.
-- **Firewall.** Decide what gets through, even when the VPN is off. You can run the firewall on its own, or shut everything down with one control.
-- **Vault.** A protected place for your files and data, encrypted and unlocked only by you. It is not a whole-phone lock; it secures what you store in KryptX.
-- **Malware scanner.** Check what is on the phone, catch threats, and lock down what should not be there. When something looks wrong, KryptX can walk you to the fix.
-- **Post-quantum ready.** The suite is built for the next era of cryptography, so your protection and your wallet are ready before the networks fully catch up.
-- **Hardening.** Shipped builds are hardened, obfuscated, and minified. The code on the phone is secured against reverse engineering, not just the features around it.
+### The suite
+
+This is the shield around the phone: encryption, a VPN and firewall, a vault, a scanner, and a hardened app. Each piece is there to close a door that other tools leave open.
+
+- **Encryption at rest and in transit.** What KryptX stores on the phone is encrypted, including your vault and wallet data. When the VPN is on, your traffic moves through a protected tunnel, and the app's own connections stay on secure channels. It uses strong, modern cryptography, including post-quantum protection. If someone copies the files off the phone, or watches the network, they should meet a locked door, not your life in the clear.
+- **Keys stay on the phone, in hardware.** Sensitive keys are kept in the phone's hardware-backed keystore and unlocked with your fingerprint, face, or device PIN. The point is simple: your secrets are not sitting in a plain file that an attacker can lift and use later.
+- **VPN.** Turn it on and, while it is connected, you can send all of your traffic through the tunnel so nothing quietly splits off and leaks. If the connection fails, KryptX does not cut off your whole internet on its own; it uses Android's Always-on VPN and "Block connections without VPN" when you want the system to keep protection up and block traffic until the tunnel is back. The firewall can still run when the VPN is off.
+- **Firewall.** You decide what gets through. Run it beside the VPN, or on its own. When you want everything stopped, one control shuts it down. This is the everyday gate on the phone, not a setting you have to go hunting for.
+- **Vault.** A locked place for your files and data, encrypted and opened only by you. It protects what you store in KryptX, so private documents are not just sitting in ordinary storage.
+- **Malware scanner.** Check what is on the phone, catch threats, and isolate what should not be there. When something looks wrong, KryptX can walk you to the fix instead of leaving you to guess.
+- **Hardening.** Shipped builds are hardened, obfuscated, and minified, and the app is built to refuse a package that has been tampered with. The code on the phone is secured against reverse engineering, not just the features around it.
+
+### The wallet
+
+The wallet is not a bolt-on. It lives in the same locked-down app, behind the same hardware-backed keys, and it is built so a careless paste or a look-alike address does not empty an account.
+
+- **Your recovery phrase is locked down.** It is stored with a hardware-backed key and unlocked with your fingerprint, face, or device PIN when it is needed, then cleared from memory. You are not leaving the keys to the kingdom in a notes file.
+- **You approve what goes out.** Sending takes your approval, and the wallet is built so a transaction has to match what you meant to sign. For the coins that work that way, it moves to a fresh address after a receive, so you are not reusing a target.
+- **Tested on every network it supports, including mesh.** Bitcoin, Litecoin, Dogecoin, and Ethereum are in the wallet, and mesh is there for moving value when a normal connection is not. The source tests cover each of those, including mesh.
+- **Anti-scam checks before you send.** KryptX checks that an address is real for the coin you picked. It catches look-alike and hidden-character tricks, refuses a web link posing as an address, and blocks payment links that try to smuggle in something other than a straightforward send. It also watches for address-poisoning lures in your history, the kind of scam that plants a nearly identical address and hopes you copy it next time. Before a large typo becomes a permanent mistake, the wallet can stop an amount that cannot exist.
 
 ## KryptX Browser
 
 <img src="images/kryptx-browser.jpg" alt="KryptX Browser start page" width="320">
 
-KryptX Browser is a private Android browser from the same studio, built to work with the KryptX suite as the most secure browser-and-suite combo we could design. It is a full browser, private by default, and every release is hardened, obfuscated, and minified so the APK itself resists reverse engineering.
+KryptX Browser is a private Android browser from the same studio, built to work with the KryptX suite as the most secure browser-and-suite combo we could design. It is a full browser, private by default. Every release is hardened, obfuscated, and minified so the APK itself resists reverse engineering.
 
-- **HTTPS enforcement.** Addresses are taken to HTTPS. If a site is still on HTTP, you get a warning and a clear choice, instead of a quiet downgrade.
-- **Script blocking.** A shield lets you allow, block, or trust scripts per site, so a page cannot run whatever it wants by default.
-- **Tracker and ad blocking.** Trackers and ads are stopped as you browse, including requests hidden on a page.
-- **Optional content blocking.** A stronger blocker is there when you want it, for extra filter lists on top of the built-in protection.
-- **Fingerprint protection.** The browser limits the little signals sites use to tell phones apart.
-- **Cookie controls.** Third-party cookies are blocked, Global Privacy Control and Do Not Track are sent, and cookie banners can be rejected for you.
-- **Encrypted DNS.** Lookups can go through encrypted DNS, including when you want that path even with the KryptX VPN on.
-- **WebRTC leak protection.** WebRTC is kept from quietly exposing your address.
-- **Private by default.** Closing a tab or leaving the app wipes that session's browsing data. One-tap Burn clears everything and starts clean, and you can lock the app with biometrics or your device PIN.
-- **Site permissions.** Camera, microphone, location, and similar access are asked per site and stay under your control.
-- **A real browser.** Tabs, a search-capable address bar, bookmarks, downloads, find-in-page, reader view, a QR scanner, and a desktop-site option are all built in. It is meant to work alongside the rest of the KryptX suite.
-
-## Security hardening for hire
-
-The same hardening behind KryptX can be applied to other people's work. If it runs on code, I can lock it down: apps, websites, operating systems, and anything in between. That means finding weak spots, closing them, and shipping a hardened, obfuscated build that resists tampering and reverse engineering.
-
-**Coming next:** a secure operating system for phones and PCs, built on the same principles.
+- **HTTPS enforcement.** You are taken to a secure connection. If a site is still on plain HTTP, you get a warning and a clear choice, not a silent downgrade that leaves the page open to tampering.
+- **Script blocking.** A shield lets you allow, block, or trust scripts per site. A page does not get to run whatever it wants just because you opened a link.
+- **Tracker and ad blocking.** Trackers and ads are stopped as you browse, including requests hiding inside a page, so more of the web is not quietly profiling you.
+- **Optional content blocking.** A stronger blocker is there when you want tighter filters on top of the built-in protection.
+- **Fingerprint protection.** The browser limits the small signals sites use to tell phones apart, so you are harder to follow from site to site.
+- **Cookie controls.** Third-party cookies are blocked, Global Privacy Control and Do Not Track are sent, and cookie banners can be rejected for you. Other sites do not get a free pass to follow you around.
+- **Encrypted DNS.** Lookups can go through encrypted DNS, including when you want that path even with the KryptX VPN on, so the names of the sites you visit are not left in the clear.
+- **WebRTC leak protection.** WebRTC is kept from quietly exposing your address while a page is open.
+- **Private by default.** Closing a tab or leaving the app wipes that session's browsing data. One-tap Burn clears everything and starts clean. You can lock the app with biometrics or your device PIN, and you can block screenshots when you want the screen kept private.
+- **Site permissions.** Camera, microphone, location, and similar access are asked per site and stay under your control, instead of being granted once and forgotten.
+- **A real browser.** Tabs, a search-capable address bar, bookmarks, downloads, find-in-page, reader view, a QR scanner, and a desktop-site option are all built in. It is meant to work alongside the rest of the KryptX suite, so protection and browsing are one story, not two apps that ignore each other.
 
 ## The live studio
 
