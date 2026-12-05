@@ -10,19 +10,33 @@ Each website, and the studio, also has its own app.
 
 <img src="images/kryptx.jpg" alt="KryptX malware scanner" width="320">
 
-KryptX is an all-in-one Android security suite, post-quantum ready. It puts a VPN and a crypto wallet in one app, alongside a firewall, a vault, and a malware scanner. The idea is simple: one place to lock down a phone, move money, and check what is running on it.
+KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. It is post-quantum ready. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app, and KryptX encrypts your files and data across the suite. Every release is hardened, obfuscated, and minified, so even the APK itself resists reverse engineering.
+
+- **VPN.** Turn it on and your traffic is protected. If the tunnel drops, a kill switch holds the line so nothing leaks while it reconnects.
+- **Wallet.** A crypto wallet in the same app, post-quantum ready, unlocked with your fingerprint, face, or device PIN. It has been tested on every network it supports, including mesh.
+- **Firewall.** Decide what gets through, even when the VPN is off. You can run the firewall on its own, or shut everything down with one control.
+- **Vault.** A protected place for your files and data, encrypted and unlocked only by you. It is not a whole-phone lock; it secures what you store in KryptX.
+- **Malware scanner.** Check what is on the phone, catch threats, and lock down what should not be there. When something looks wrong, KryptX can walk you to the fix.
+- **Post-quantum ready.** The suite is built for the next era of cryptography, so your protection and your wallet are ready before the networks fully catch up.
+- **Hardening.** Shipped builds are hardened, obfuscated, and minified. The code on the phone is secured against reverse engineering, not just the features around it.
 
 ## KryptX Browser
 
 <img src="images/kryptx-browser.jpg" alt="KryptX Browser start page" width="320">
 
-KryptX Browser is a private Android browser from the same studio. It is built to keep browsing quieter and more under your control. It is a full browser, not a skin over someone else's, and it is meant to work alongside the rest of the KryptX suite.
+KryptX Browser is a private Android browser from the same studio, built to work with the KryptX suite as the most secure browser-and-suite combo we could design. It is a full browser, private by default, and every release is hardened, obfuscated, and minified so the APK itself resists reverse engineering.
 
-## JED-43
-
-<img src="images/jed43-home.jpg" alt="jed43.com home, with the record player" width="320">
-
-[jed43.com](https://jed43.com) is the music site for JED-43 (jusBrowZin). It has a record player with twelve songs from the archive. Pick a record, drop the needle, and play. The site is its own product, with a look and a listening experience built for the catalog rather than a generic player.
+- **HTTPS enforcement.** Addresses are taken to HTTPS. If a site is still on HTTP, you get a warning and a clear choice, instead of a quiet downgrade.
+- **Script blocking.** A shield lets you allow, block, or trust scripts per site, so a page cannot run whatever it wants by default.
+- **Tracker and ad blocking.** Trackers and ads are stopped as you browse, including requests hidden on a page.
+- **Optional content blocking.** A stronger blocker is there when you want it, for extra filter lists on top of the built-in protection.
+- **Fingerprint protection.** The browser limits the little signals sites use to tell phones apart.
+- **Cookie controls.** Third-party cookies are blocked, Global Privacy Control and Do Not Track are sent, and cookie banners can be rejected for you.
+- **Encrypted DNS.** Lookups can go through encrypted DNS, including when you want that path even with the KryptX VPN on.
+- **WebRTC leak protection.** WebRTC is kept from quietly exposing your address.
+- **Private by default.** Closing a tab or leaving the app wipes that session's browsing data. One-tap Burn clears everything and starts clean, and you can lock the app with biometrics or your device PIN.
+- **Site permissions.** Camera, microphone, location, and similar access are asked per site and stay under your control.
+- **A real browser.** Tabs, a search-capable address bar, bookmarks, downloads, find-in-page, reader view, a QR scanner, and a desktop-site option are all built in. It is meant to work alongside the rest of the KryptX suite.
 
 ## The live studio
 
@@ -51,6 +65,12 @@ Grok Vision gives Grok eyes, ears, and a voice in the live studio's 3D room. It 
 <img src="images/forge937.jpg" alt="forge937.com" width="320">
 
 [forge937.com](https://forge937.com) is the studio site — logos, profile pictures, and custom websites, built from scratch for people and businesses. Live client work includes the sites below.
+
+### JED-43
+
+<img src="images/jed43-home.jpg" alt="jed43.com home, with the record player" width="320">
+
+[jed43.com](https://jed43.com) is the music site for JED-43 (jusBrowZin). It has a record player with twelve songs from the archive. Pick a record, drop the needle, and play. The site is its own product, with a look and a listening experience built for the catalog rather than a generic player.
 
 ### Jewell Art
 
