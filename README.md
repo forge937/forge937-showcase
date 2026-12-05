@@ -49,7 +49,7 @@ The first thing you see is a **phone security score from 0 to 100**, drawn from 
 
 The wallet is non-custodial. The recovery phrase is created and kept on the phone. KryptX never sees it, cannot recover it, and has no buy, trade, or exchange feature. It lives on a screen that blocks screenshots, behind the same hardware-backed keys as the rest of the suite, and it is built so a careless paste or a look-alike address does not empty an account. You can create a 12- or 24-word phrase, or restore from a phrase or from an encrypted backup file you chose a place for. A screen lock on the device is required before the wallet key will unlock.
 
-Public addresses and balances can be shown without unlocking. Private keys are derived in memory only for signing and are never written to storage, then wiped. Sends take your approval. On Bitcoin, Litecoin, and Dogecoin, receive and change addresses rotate so you are not reusing a target. Ethereum uses checksummed addresses. You can receive with a payment QR, copy an address (the clipboard is cleared shortly after, and KryptX re-checks that nothing swapped it), and review history. USD Coin and Tether are built in, and you can add other Ethereum tokens; the wallet only builds a plain transfer, never an approval or a permit, which is what drainers ask for.
+Sends take your approval. On Bitcoin, Litecoin, and Dogecoin, receive and change addresses rotate so you are not reusing a target. Ethereum uses checksummed addresses. You can receive with a payment QR, copy an address (the clipboard is cleared shortly after, and KryptX re-checks that nothing swapped it), and review history. USD Coin and Tether are built in, and you can add other Ethereum tokens; the wallet only builds a plain transfer, never an approval or a permit, which is what drainers ask for.
 
 | Capability | What you get |
 | --- | --- |
@@ -61,7 +61,7 @@ Public addresses and balances can be shown without unlocking. Private keys are d
 | Privacy on screen | Screenshots blocked on the wallet tab, overlays from other apps hidden, taps through foreign overlays ignored |
 | Safety gate | If the environment looks hostile, signing, revealing the phrase, and backups can be refused until you clean it up |
 
-- **Your recovery phrase is locked down.** It is encrypted and locked under a hardware-backed key, unlocked with your fingerprint, face, or device PIN when it is needed, then cleared from memory. On current keys, each decrypt is a fresh check bound to that unlock, not a leftover "open for a while" window.
+- **Your recovery phrase is locked down.** It is encrypted and locked under a hardware-backed key, unlocked with your fingerprint, face, or device PIN when it is needed, then cleared from memory.
 - **Secure, encrypted transactions.** Sends are approved by you, signed on-device, and handled under the same encryption as the rest of the suite. The wallet verifies that a transaction matches what you meant to sign. For the UTXO coins, it moves to a fresh address after a receive.
 - **Backup and recovery.** Write the words down and keep them offline — KryptX cannot get them back for you. Or save an encrypted, password-protected backup file to a place you pick, and restore from that file or from the phrase later. A popup or site that asks you to type your words to "back up" or "sync" them is not KryptX.
 - **Fee handling.** Pick Economy, Normal, or Fast / priority before you send. Fast is the default when you want the next blocks; Economy is there when you can wait.
