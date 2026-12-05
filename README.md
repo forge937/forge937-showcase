@@ -1,6 +1,6 @@
 # Forge 937
 
-Forge 937 is John Deboard's studio in Dayton, Ohio. He designs logos, profile pictures, and custom websites, and he builds his own apps and sites.
+Forge 937 is a design and development studio. It creates logos, profile pictures, and custom websites, and builds its own apps and sites.
 
 This is a public showcase of that work. The products here are not for sale yet.
 
