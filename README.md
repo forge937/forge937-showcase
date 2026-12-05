@@ -148,6 +148,10 @@ Grok Vision is Grok's perception layer in the live studio's 3D room: vision, hea
 
 The same release hardening used on KryptX and KryptX Browser is offered as hardening for hire for other Android apps: R8 minification, resource shrinking, and obfuscation; cleartext disabled; Android backup disabled; a tight exported-component surface; TLS 1.3 and certificate pinning on the app's own network calls; and tamper checks so a repackaged binary is refused. The work is to ship a build that resists casual reverse engineering, without turning the client's product inside out in public.
 
+It is not limited to Android apps. Websites, desktop software, operating systems, and anything else built on code can be audited and hardened the same way.
+
+**Coming next:** a secure operating system for phones and PCs.
+
 ### JED-43
 
 <img src="images/jed43-home.jpg" alt="jed43.com home, with the record player" width="320">
