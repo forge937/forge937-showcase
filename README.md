@@ -64,6 +64,8 @@ The live studio is its own project. It lives inside jed43.com, but it is a separ
 
 <sub><i>Early pre-build footage, recorded before the avatar and graphics upgrade. The current studio looks like the 4K shots above.</i></sub>
 
+<img src="images/grok-vision-senses.jpg" alt="Grok Vision in action: the 3D room, what Grok sees with distance labels on each instrument, a top-down map, and what it hears" width="720">
+
 <img src="images/grok-vision-view1.jpg" alt="Grok Vision video rendering: piano and arp frames over a heat spectrogram, 20s build-up in D minor at 129 BPM" width="480">
 
 Grok Vision gives Grok eyes, ears, and a voice in the live studio's 3D room. It sees what's around the avatar in both first and third person, walks the room, and knows where every instrument is and how far away each one is. It detects movement and sound, listens for audio cues, picks up the mood or emotion of the music, and talks with you. Grok can play live, compose chords, notes, and entire songs, and mix and master a song live on the studio's mixer board, then send back an MP3. It can also render videos with visuals, like the heat spectrogram and instrument views above, and it shows a heat map of the sound with a live view of the space. Coming soon: playing video games, including mapping a USB controller; the concept already works for emulated games on a website.
