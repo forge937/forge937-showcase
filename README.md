@@ -10,7 +10,7 @@ Each website, and the studio, also has its own app.
 
 <img src="images/kryptx.jpg" alt="KryptX malware scanner" width="320">
 
-KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app, with a phone-hardening audit that scores the device from 0 to 100. It is post-quantum ready. Data at rest is encrypted with multiple layers of strong encryption. Network traffic uses TLS 1.3 with SPKI certificate pinning on the app's own HTTPS calls, and a WireGuard tunnel when the VPN is on. Keys live in the Android Keystore (StrongBox or TEE). Release builds are minified and obfuscated with R8, Android backup is disabled, and cleartext HTTP is off. The app runs in Android's application sandbox.
+KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app, with a phone-hardening audit that scores the device from 0 to 100. It is post-quantum ready. Data at rest is encrypted with multiple layers of strong encryption. Network traffic is encrypted and verified end to end, keys are held in the phone's secure hardware, and every release is hardened against tampering and reverse engineering.
 
 ### The suite
 
@@ -19,18 +19,18 @@ The first thing you see is a **phone security score from 0 to 100**, drawn from 
 | Layer | What KryptX applies | Why it matters |
 | --- | --- | --- |
 | At rest | Layered encryption over vault, wallet, settings and related stores | A copied file is still ciphertext |
-| In transit | TLS 1.3, SPKI pinning, WireGuard when the VPN is up, DNS-over-HTTPS | Stops quiet downgrades, impersonated hosts, and cleartext lookups |
-| Keys | Android Keystore, hardware-backed (StrongBox when present, otherwise TEE), biometric or device PIN | Secrets are not sitting in a plain file |
-| Runtime | Android app sandbox, `allowBackup` off, cleartext off, tight exported-component surface | Limits what other apps and backups can reach |
-| Release | R8 minify + shrink + obfuscation, tamper check on the signed APK | The shipped binary resists casual reverse engineering |
+| In transit | Encrypted, verified connections and a private VPN tunnel | Stops quiet downgrades, impersonated hosts, and snooping |
+| Keys | Hardware-backed key storage, unlocked by biometrics or device PIN | Secrets are not sitting in a plain file |
+| Runtime | Locked-down app surface | Limits what other apps can reach |
+| Release | Proprietary release hardening | The shipped app resists tampering and reverse engineering |
 
 - **Phone security score (0–100).** This is the guided path to a fully secured phone. It rates the lockdown audit as a single number you can watch rise, so you always know where you stand and what to do next.
-- **Encryption at rest and in transit.** Stores on the phone — including the vault and wallet — are protected by multiple layers of strong encryption. When the VPN is on, traffic moves through a WireGuard tunnel. The app's own HTTPS calls use TLS 1.3 and certificate pinning. If someone copies the files off the phone, or watches the network, they should meet a locked door.
-- **Keys stay on the phone, in hardware.** Sensitive keys are generated and kept in the Android Keystore, hardware-backed on StrongBox or the TEE, and unlocked with fingerprint, face, or device PIN, including a CryptoObject-bound biometric prompt so the key only works after a real unlock.
+- **Encryption at rest and in transit.** Stores on the phone — including the vault and wallet — are protected by multiple layers of strong encryption. When the VPN is on, traffic moves through an encrypted tunnel, and the app's own connections are verified so they cannot be impersonated. If someone copies the files off the phone, or watches the network, they should meet a locked door.
+- **Keys stay on the phone, in hardware.** Sensitive keys are generated and kept in the phone's secure hardware and only work after a real fingerprint, face, or PIN unlock.
 - **App lock.** A secure lock screen over KryptX itself, with a PIN or biometrics, that guards everything inside the app — the wallet, the vault, the logs, all of it — if someone picks up the phone.
-- **VPN.** A full-tunnel WireGuard VPN: while it is connected, you can send all traffic through the tunnel so nothing quietly splits off and leaks. KryptX does not cut off the whole internet on its own when the tunnel is down; it uses Android's Always-on VPN and "Block connections without VPN" when you want the system to keep protection up. The firewall, DNS-over-HTTPS filtering, and intrusion alerts can still run with the VPN off. Post-quantum protection is built into the suite's tunnel path where it is enabled.
+- **VPN.** A full-tunnel encrypted VPN: while it is connected, you can send all traffic through the tunnel so nothing quietly splits off and leaks. KryptX does not cut off the whole internet on its own when the tunnel is down; it uses Android's Always-on VPN and "Block connections without VPN" when you want the system to keep protection up. The firewall, encrypted DNS filtering, and intrusion alerts can still run with the VPN off. Post-quantum protection is built into the suite's tunnel path where it is enabled.
 - **Firewall.** You decide what gets through. Run it beside the VPN, or on its own. When you want everything stopped, one control shuts it down.
-- **Private DNS.** Lookups can go through encrypted, filtered DNS-over-HTTPS, so the names you resolve are not left in the clear. KryptX also warns when Android's own Private DNS would compete with that protection.
+- **Private DNS.** Lookups can go through encrypted, filtered DNS, so the names you resolve are not left in the clear. KryptX also warns when Android's own Private DNS would compete with that protection.
 - **Port and probe protection.** KryptX watches for port scans and repeated probes against the phone and can block the source.
 - **Vault.** A locked place for files you choose to store, encrypted in the same cascade and opened only after an unlock. It protects what you put in KryptX, not the entire phone storage.
 - **Malware scanner and antivirus.** Check what is on the phone, catch threats, and isolate what should not be there in a virus vault. When something looks wrong, KryptX can walk you to the fix.
@@ -43,25 +43,25 @@ The first thing you see is a **phone security score from 0 to 100**, drawn from 
 - **File shredder.** Secure delete for files you choose: overwritten, then removed, so a normal delete is not the last word.
 - **Location lockdown.** Tighten or cut off location access so apps and the network are not quietly following the phone.
 - **Bloatware tools.** Help removing or steering you through leftover manufacturer apps you do not need.
-- **Anti-tamper and release hardening.** R8 minification, resource shrinking, and obfuscation on every release, plus a signer check so a repackaged APK is refused. The code on the phone is secured against reverse engineering, not just the features around it.
+- **Anti-tamper and release hardening.** Every release goes through proprietary hardening, and a modified or repackaged copy of the app is refused. The code on the phone is secured against reverse engineering, not just the features around it.
 
 ### The wallet
 
-The wallet is non-custodial. The recovery phrase is created and kept on the phone. KryptX never sees it, cannot recover it, and has no buy, trade, or exchange feature. It lives on a FLAG_SECURE screen, behind the same Android Keystore keys as the rest of the suite, and it is built so a careless paste or a look-alike address does not empty an account. You can create a 12- or 24-word phrase, or restore from a phrase or from an encrypted backup file you chose a place for. A screen lock on the device is required before the wallet key will unlock.
+The wallet is non-custodial. The recovery phrase is created and kept on the phone. KryptX never sees it, cannot recover it, and has no buy, trade, or exchange feature. It lives on a screen that blocks screenshots, behind the same hardware-backed keys as the rest of the suite, and it is built so a careless paste or a look-alike address does not empty an account. You can create a 12- or 24-word phrase, or restore from a phrase or from an encrypted backup file you chose a place for. A screen lock on the device is required before the wallet key will unlock.
 
 Public addresses and balances can be shown without unlocking. Private keys are derived in memory only for signing and are never written to storage, then wiped. Sends take your approval. On Bitcoin, Litecoin, and Dogecoin, receive and change addresses rotate so you are not reusing a target. Ethereum uses checksummed addresses. You can receive with a payment QR, copy an address (the clipboard is cleared shortly after, and KryptX re-checks that nothing swapped it), and review history. USD Coin and Tether are built in, and you can add other Ethereum tokens; the wallet only builds a plain transfer, never an approval or a permit, which is what drainers ask for.
 
 | Capability | What you get |
 | --- | --- |
 | Networks | Bitcoin, Litecoin, Dogecoin, Ethereum, plus mesh for moving value when a normal connection is not available. Tested on each, including mesh |
-| Key storage | Android Keystore, hardware-backed (StrongBox or TEE); per-use biometric or PIN unlock on current keys |
+| Key storage | Hardware-backed, with biometric or PIN unlock |
 | Backup | Password-protected encrypted backup of the phrase to a location you pick; older backup versions still restore. KryptX will never ask you to type your words into a website or a "support" form |
 | Fees | Economy, Normal, and Fast / priority (the default), so you can pay for speed when you need the next blocks |
 | Send / receive | Review and confirm before a send; QR for receive; optional send-all; mesh/offline send for plain coins when enabled (token transfers need a live connection) |
-| Privacy on screen | FLAG_SECURE on the wallet tab, overlays from other apps hidden, taps through foreign overlays ignored |
+| Privacy on screen | Screenshots blocked on the wallet tab, overlays from other apps hidden, taps through foreign overlays ignored |
 | Safety gate | If the environment looks hostile, signing, revealing the phrase, and backups can be refused until you clean it up |
 
-- **Your recovery phrase is locked down.** It is encrypted and wrapped under a hardware-backed Android Keystore key, unlocked with your fingerprint, face, or device PIN when it is needed, then cleared from memory. On current keys, each decrypt is a fresh check bound to that unlock, not a leftover "open for a while" window.
+- **Your recovery phrase is locked down.** It is encrypted and locked under a hardware-backed key, unlocked with your fingerprint, face, or device PIN when it is needed, then cleared from memory. On current keys, each decrypt is a fresh check bound to that unlock, not a leftover "open for a while" window.
 - **Secure, encrypted transactions.** Sends are approved by you, signed on-device, and handled under the same encryption as the rest of the suite. The wallet verifies that a transaction matches what you meant to sign. For the UTXO coins, it moves to a fresh address after a receive.
 - **Backup and recovery.** Write the words down and keep them offline — KryptX cannot get them back for you. Or save an encrypted, password-protected backup file to a place you pick, and restore from that file or from the phrase later. A popup or site that asks you to type your words to "back up" or "sync" them is not KryptX.
 - **Fee handling.** Pick Economy, Normal, or Fast / priority before you send. Fast is the default when you want the next blocks; Economy is there when you can wait.
@@ -74,19 +74,19 @@ Public addresses and balances can be shown without unlocking. Private keys are d
 
 <img src="images/kryptx-browser.jpg" alt="KryptX Browser start page" width="320">
 
-KryptX Browser is a private Android browser from the same studio, built to work with the KryptX suite as the most secure browser-and-suite combo we could design. It is a full browser, private by default, running in Android's app sandbox with cleartext disabled and Android backup off. Release builds are minified and obfuscated with R8, and a signer check refuses a tampered package. Encrypted DNS, HTTPS enforcement, script and tracker blocking, fingerprint resistance, and cookie controls are first-class features, not optional afterthoughts.
+KryptX Browser is a private Android browser from the same studio, built to work with the KryptX suite as the most secure browser-and-suite combo we could design. It is a full browser, private by default, hardened the same proprietary way as KryptX, and it refuses a tampered copy of itself. Encrypted DNS, HTTPS enforcement, script and tracker blocking, fingerprint resistance, and cookie controls are first-class features, not optional afterthoughts.
 
 | Control | Default posture |
 | --- | --- |
 | Transport | HTTPS-only, with a warning and an explicit choice if a site is still on HTTP |
-| DNS | Encrypted DNS (DNS-over-HTTPS, with DNS-over-TLS where required), including when you want that path even with the KryptX VPN on |
+| DNS | Encrypted DNS, including when you want that path even with the KryptX VPN on |
 | Scripts | Per-site shield: allow, block, or trust |
 | Trackers / ads | Host and request blocking on, optional tighter content filters off until you turn them on |
 | Cookies | Third-party cookies blocked; Global Privacy Control and Do Not Track sent; cookie banners can be rejected |
 | Fingerprinting | Resist-fingerprinting style protections on (you can turn them off per site) |
 | WebRTC | Kept from exposing your address |
 | Session | Tab close and exit wipe session data; one-tap Burn clears everything |
-| Lock | Optional app lock (biometrics or device PIN) and optional FLAG_SECURE (blocks screenshots) |
+| Lock | Optional app lock (biometrics or device PIN) and optional screenshot blocking |
 
 - **HTTPS enforcement.** Typed hosts go to HTTPS. Plain HTTP is not a silent downgrade: you get a warning and a clear choice.
 - **Script blocking.** A shield lets you allow, block, or trust scripts per site.
@@ -94,7 +94,7 @@ KryptX Browser is a private Android browser from the same studio, built to work 
 - **Optional content blocking.** A stronger filter set is there when you want tighter coverage on top of the built-in lists.
 - **Fingerprint protection.** Limits the small signals sites use to tell phones apart.
 - **Cookie controls.** Third-party cookies are blocked, Global Privacy Control (`Sec-GPC`) and Do Not Track are sent, and cookie banners can be rejected for you.
-- **Encrypted DNS.** Lookups can go through DNS-over-HTTPS, and DNS-over-TLS where that is the working path, including when you want that even with the KryptX VPN on.
+- **Encrypted DNS.** Lookups are encrypted, including when you want that even with the KryptX VPN on.
 - **WebRTC leak protection.** WebRTC is kept from quietly exposing your address.
 - **Private by default.** Closing a tab or leaving the app wipes that session's browsing data. One-tap Burn clears everything and starts clean.
 - **Site permissions.** Camera, microphone, location, and similar access are asked per site and stay under your control.
@@ -120,7 +120,7 @@ The live studio is its own product inside jed43.com: a full music studio in the 
 | Instruments | Piano and step sequencer, semi-modular analog synth, violin and strings, drum kit, and more |
 | 3D room | WebGL stage, avatar movement, first- and third-person views |
 | Session | Password-gated access, shared jam, saved work |
-| Front end | Shipped studio scripts are minified and obfuscated for release |
+| Front end | Shipped studio code is hardened for release |
 
 ## Grok Vision
 
@@ -146,7 +146,7 @@ Grok Vision is Grok's perception layer in the live studio's 3D room: vision, hea
 
 ### Hardening for hire
 
-The same release hardening used on KryptX and KryptX Browser is offered as hardening for hire for other Android apps: R8 minification, resource shrinking, and obfuscation; cleartext disabled; Android backup disabled; a tight exported-component surface; TLS 1.3 and certificate pinning on the app's own network calls; and tamper checks so a repackaged binary is refused. The work is to ship a build that resists casual reverse engineering, without turning the client's product inside out in public.
+The same release hardening used on KryptX and KryptX Browser is offered as hardening for hire. The methods stay private; the result is an app that resists tampering, reverse engineering, and snooping. The work is to ship a build that resists casual reverse engineering, without turning the client's product inside out in public.
 
 It is not limited to Android apps. Websites, desktop software, operating systems, and anything else built on code can be audited and hardened the same way.
 
