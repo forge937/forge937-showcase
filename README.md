@@ -8,7 +8,9 @@ Each website, and the studio, also has its own app.
 
 ## KryptX
 
-KryptX is an Android security suite built for the post-quantum era. It combines a VPN and a wallet in one app, and also includes a firewall, a vault, and a malware scanner.
+<img src="images/kryptx.jpg" alt="KryptX malware scanner" width="320">
+
+KryptX is an all-in-one Android security suite, post-quantum ready. It puts a VPN and a crypto wallet in one app, alongside a firewall, a vault, and a malware scanner.
 
 ## KryptX Browser
 
