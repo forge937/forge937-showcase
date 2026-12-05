@@ -38,6 +38,12 @@ KryptX Browser is a private Android browser from the same studio, built to work 
 - **Site permissions.** Camera, microphone, location, and similar access are asked per site and stay under your control.
 - **A real browser.** Tabs, a search-capable address bar, bookmarks, downloads, find-in-page, reader view, a QR scanner, and a desktop-site option are all built in. It is meant to work alongside the rest of the KryptX suite.
 
+## Security hardening for hire
+
+The same hardening behind KryptX can be applied to other people's work. If it runs on code, I can lock it down: apps, websites, operating systems, and anything in between. That means finding weak spots, closing them, and shipping a hardened, obfuscated build that resists tampering and reverse engineering.
+
+**Coming next:** a secure operating system for phones and PCs, built on the same principles.
+
 ## The live studio
 
 <img src="images/jed43-studio.jpg" alt="The live studio's 3D room, with an avatar walking the stage" width="320">
