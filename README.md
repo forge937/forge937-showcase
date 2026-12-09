@@ -45,29 +45,7 @@ The first thing you see is a **phone security score from 0-100**, drawn from a l
 - **Bloatware tools.** Help removing or steering you through leftover manufacturer apps you do not need.
 - **Anti-tamper and release hardening.** Every release goes through proprietary hardening, and a modified or repackaged copy of the app is refused. The code on the phone is secured against reverse engineering, not just the features around it.
 
-### The wallet
-
-The wallet is non-custodial. The recovery phrase is created and kept on the phone. KryptX never sees it, cannot recover it, and has no buy, trade, or exchange feature. It lives on a screen that blocks screenshots, behind the same hardware-backed keys as the rest of the suite, and it is built so a careless paste or a look-alike address does not empty an account. You can create a 12- or 24-word phrase, or restore from a phrase or from an encrypted backup file you chose a place for. A screen lock on the device is required to open the wallet.
-
-Every send waits for your approval. Receive by QR or address, keep stablecoins and other tokens alongside your coins, and review your history, all inside the same protected wallet.
-
-| Capability | What you get |
-| --- | --- |
-| Networks | Bitcoin, Litecoin, Dogecoin, Ethereum, plus mesh for moving value when a normal connection is not available. Tested on each, including mesh |
-| Key storage | Hardware-backed, with biometric or PIN unlock |
-| Backup | Password-protected encrypted backup of the phrase to a location you pick. Older backup versions still restore. KryptX will never ask you to type your words into a website or a "support" form |
-| Fees | Economy, Normal, and Fast / priority (the default), so you can pay for speed when you need the next blocks |
-| Send / receive | Review and confirm before a send, QR for receive, optional send-all, and mesh or offline send for coins when a live connection is not available (token transfers need a live connection) |
-| Screen privacy | Wallet screens stay private, including a block on screenshots |
-
-- **Your recovery phrase is locked down.** It is encrypted and held under a hardware-backed key, and it only opens with your fingerprint, face, or device PIN when you need it. You are not leaving the keys to the kingdom in a notes file.
-- **Secure, encrypted transactions.** Sends are approved by you, signed on the phone, and handled under the same strong encryption as the rest of the suite. The wallet checks that a send matches what you approved.
-- **Backup and recovery.** Write the words down and keep them offline. KryptX cannot get them back for you. Or save an encrypted, password-protected backup file to a place you pick, and restore from that file or from the phrase later. A popup or site that asks you to type your words to "back up" or "sync" them is not KryptX.
-- **Fee handling.** Pick Economy, Normal, or Fast / priority before you send. Fast is the default when you want the next blocks. Economy is there when you can wait.
-- **Tokens, carefully.** USDC and USDT are built in, and you can add other tokens. The wallet is built so a token send stays a simple send, not the kind of approval a drainer wants.
-- **Tested on every network it supports, including mesh.** Bitcoin, Litecoin, Dogecoin, and Ethereum are in the wallet. Mesh is there for moving value when a normal connection is not. Token transfers need a live connection. The source tests cover each of those, including mesh.
-- **Anti-scam checks before you send.** KryptX checks that an address is real for the coin you picked. It catches look-alike and hidden-character tricks, and it is built so a careless paste or a fake payment link does not empty an account. Before a large typo becomes a permanent mistake, the wallet can stop an amount that cannot exist.
-- **Locks and biometrics.** The suite app lock, the device screen lock, and biometric or PIN protection all sit in front of signing and phrase access.
+### 
 
 ## KryptX Browser
 
