@@ -10,7 +10,7 @@ Each website, and the studio, also has its own app.
 
 <img src="images/kryptx.jpg" alt="KryptX malware scanner" width="320">
 
-KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a crypto wallet, a firewall, a vault, and a malware scanner live in one app, with a phone-hardening audit that scores the device from 0-100. It is post-quantum ready. Data on the phone is locked behind strong, layered encryption. Network traffic is encrypted and verified end to end, keys stay in the phone's secure hardware, and every release is hardened so it is tamper-proof and resists reverse engineering.
+KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a firewall, a vault, and a malware scanner live in one app, with a phone-hardening audit that scores the device from 0-100. It is post-quantum ready. Data on the phone is locked behind strong, layered encryption. Network traffic is encrypted and verified end to end, keys stay in the phone's secure hardware, and every release is hardened so it is tamper-proof and resists reverse engineering.
 
 ### The suite
 
@@ -18,7 +18,7 @@ The first thing you see is a **phone security score from 0-100**, drawn from a l
 
 | Layer | What KryptX applies | Why it matters |
 | --- | --- | --- |
-| At rest | Strong, layered encryption over the vault, wallet, settings, and related stores | A copied file stays locked and unreadable |
+| At rest | Strong, layered encryption over the vaul, settings, and related stores | A copied file stays locked and unreadable |
 | In transit | Encrypted, verified connections and a private VPN tunnel | Stops snooping, fake servers, and quiet downgrades |
 | Keys | Hardware-backed key storage, unlocked by biometrics or device PIN | Secrets are not sitting in a plain file |
 | Runtime | A locked-down, sandboxed app | Limits what other apps can reach |
@@ -41,8 +41,6 @@ The first thing you see is a **phone security score from 0-100**, drawn from a l
 - **Kill apps.** Shut down apps that are still running in the background.
 - **Junk sweep.** A cleanup pass for leftover junk beside the cache cleaner.
 - **File shredder.** Secure delete for files you choose, so a normal delete is not the last word.
-- **Location lockdown.** Tighten or cut off location access so apps and the network are not quietly following the phone.
-- **Bloatware tools.** Help removing or steering you through leftover manufacturer apps you do not need.
 - **Anti-tamper and release hardening.** Every release goes through proprietary hardening, and a modified or repackaged copy of the app is refused. The code on the phone is secured against reverse engineering, not just the features around it.
 
 ### 
