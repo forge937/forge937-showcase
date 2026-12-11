@@ -8,7 +8,7 @@ Each website, and the studio, also has its own app.
 
 ## KryptX
 
-<img src="images/kryptx.jpg" alt="KryptX malware scanner" width="320">
+<img " alt="KryptX malware scanner" width="320">
 
 KryptX is an all-in-one Android security suite, built to work with KryptX Browser as the most secure browser-and-suite combo we could design. A VPN, a firewall, a vault, and a malware scanner live in one app, with a phone-hardening audit that scores the device from 0-100. It is post-quantum ready. Data on the phone is locked behind strong, layered encryption. Network traffic is encrypted and verified end to end, keys stay in the phone's secure hardware, and every release is hardened so it is tamper-proof and resists reverse engineering.
 
